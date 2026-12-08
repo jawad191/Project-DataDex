@@ -1,0 +1,17 @@
+﻿# Binaries and build artifacts
+project-datadex
+project-datadex.exe
+*.out
+*.test
+
+# Environment and secrets
+.env
+.env.*
+*token*
+*secret*
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
