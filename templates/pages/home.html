@@ -1,0 +1,46 @@
+{{ define "home_content" }}
+  <h1>DataDex Catalogue</h1>
+
+  <form class="filter-form" method="GET" action="/">
+    <input type="text" name="q" placeholder="Search title..." value="{{ .Query }}">
+    <input type="text" name="status" placeholder="Status (ongoing, completed...)" value="{{ .Status }}">
+    <input type="text" name="demographic" placeholder="Demographic (shounen, seinen...)" value="{{ .Demographic }}">
+    <input type="text" name="year" placeholder="Year" value="{{ .Year }}">
+    <button type="submit">Filter</button>
+    <a class="reset-link" href="/">Reset</a>
+  </form>
+
+  <div class="meta-bar">
+    Total results: {{ .TotalItems }} | Page {{ .Page }} of {{ .TotalPages }}
+  </div>
+
+  {{ range .Items }}
+    <article class="card">
+      <h2><a href="/manga/{{ .ID }}">{{ .Title }}</a></h2>
+      <p class="muted">
+        Status: {{ .Status }} | Demographic: {{ .Demographic }} | Year: {{ .Year }}
+      </p>
+      <form method="POST" action="/favorites/toggle">
+        <input type="hidden" name="id" value="{{ .ID }}">
+        <input type="hidden" name="redirect" value="/">
+        <button class="btn" type="submit">
+          {{ if index $.FavIDs .ID }}Remove Favorite{{ else }}Add Favorite{{ end }}
+        </button>
+      </form>
+    </article>
+  {{ else }}
+    <div class="card">
+      <p>No manga found matching your filters.</p>
+    </div>
+  {{ end }}
+
+  <div class="pagination">
+    {{ if .HasPrevious }}
+      <a class="btn" href="/?page={{ .PrevPage }}">Previous</a>
+    {{ end }}
+    <span class="muted">Page {{ .Page }} / {{ .TotalPages }}</span>
+    {{ if .HasNext }}
+      <a class="btn" href="/?page={{ .NextPage }}">Next</a>
+    {{ end }}
+  </div>
+{{ end }}

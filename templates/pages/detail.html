@@ -1,0 +1,32 @@
+{{ define "detail_content" }}
+  <p><a href="/">&larr; Back to Catalogue</a></p>
+
+  <article class="card">
+    <h1>{{ .Title }}</h1>
+    <p class="muted">Status: {{ .Status }} | Year: {{ .Year }}</p>
+
+    <form method="POST" action="/favorites/toggle">
+      <input type="hidden" name="id" value="{{ .ID }}">
+      <input type="hidden" name="redirect" value="/manga/{{ .ID }}">
+      <button class="btn" type="submit">
+        {{ if .IsFavorite }}Remove Favorite{{ else }}Add Favorite{{ end }}
+      </button>
+    </form>
+  </article>
+
+  <section class="card">
+    <h2>Recent Chapters</h2>
+    {{ if .Chapters }}
+      <ul class="chapter-list">
+        {{ range .Chapters }}
+          <li>
+            Chapter {{ .Attributes.Chapter }}
+            {{ if .Attributes.Title }} — {{ .Attributes.Title }}{{ end }}
+          </li>
+        {{ end }}
+      </ul>
+    {{ else }}
+      <p class="muted">No chapters listed.</p>
+    {{ end }}
+  </section>
+{{ end }}

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DataDex</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+  {{ template "header.html" . }}
+
+  <main class="container">
+    {{ if eq .PageName "detail.html" }}
+      {{ template "detail_content" . }}
+    {{ else if eq .PageName "search.html" }}
+      {{ template "search_content" . }}
+    {{ else if eq .PageName "collection.html" }}
+      {{ template "collection_content" . }}
+    {{ else if eq .PageName "favorites.html" }}
+      {{ template "favorites_content" . }}
+    {{ else if eq .PageName "about.html" }}
+      {{ template "about_content" . }}
+    {{ else if eq .PageName "error.html" }}
+      {{ template "error_content" . }}
+    {{ else }}
+      {{ template "home_content" . }}
+    {{ end }}
+  </main>
+
+  {{ template "footer.html" . }}
+</body>
+</html>
