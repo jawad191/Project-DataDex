@@ -2,6 +2,10 @@
   <p><a href="/">&larr; Back to Catalogue</a></p>
 
   <article class="card">
+
+    {{if .CoverURL }}
+        <img src="{{ .CoverURL }}" alt="{{ .Title }}" class="cover">
+    {{end}}
     <h1>{{ .Title }}</h1>
     <p class="muted">Status: {{ .Status }} | Year: {{ .Year }}</p>
 
