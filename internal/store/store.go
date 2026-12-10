@@ -52,7 +52,7 @@ func (s *Store) GetMangaCollection() ([]api.Manga, error) {
 
 	normalized := make([]api.Manga, 0, len(resp.Data))
 	for _, raw := range resp.Data {
-		normalized = append(normalized, toManga(raw))
+		normalized = append(normalized, ToManga(raw))
 	}
 
 	s.items = make([]api.Manga, len(normalized))
@@ -63,7 +63,7 @@ func (s *Store) GetMangaCollection() ([]api.Manga, error) {
 	return normalized, nil
 }
 
-func toManga(raw api.MangaData) api.Manga {
+func ToManga(raw api.MangaData) api.Manga {
 	title := pickText(raw.Attributes.Title, "en", "fr")
 	if title == "" {
 		for _, alt := range raw.Attributes.AltTitles {

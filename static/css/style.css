@@ -148,3 +148,10 @@ footer {
   font-size: 14px;
   text-align: center;
 }
+
+.cover {
+    width: 200px;
+    border-radius: 6px;
+    display: block;
+    margin-bottom: 14px;
+}

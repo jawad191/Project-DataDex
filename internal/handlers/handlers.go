@@ -142,6 +142,7 @@ func (h *Handler) MangaDetail(w http.ResponseWriter, r *http.Request) {
 	var feed api.ChapterListResponse
 	feedURL := api.BaseURL() + "/manga/" + id + "/feed?limit=25&order[chapter]=desc"
 	_ = api.ReadJSON(feedURL, &feed)
+	manga := store.ToManga(resp.Data)
 
 	title := ""
 	if resp.Data.Attributes.Title != nil {
@@ -159,6 +160,7 @@ func (h *Handler) MangaDetail(w http.ResponseWriter, r *http.Request) {
 		"Title":      title,
 		"Status":     resp.Data.Attributes.Status,
 		"Year":       resp.Data.Attributes.Year,
+		"CoverURL":   manga.CoverURL,
 		"Chapters":   feed.Data,
 		"IsFavorite": h.favorites.IsFavorite(id),
 	}
