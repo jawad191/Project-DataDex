@@ -22,6 +22,10 @@ func toggleFav(w http.ResponseWriter, r *http.Request) {
 	h.ToggleFavorite(w, r)
 }
 
+func coverPage(w http.ResponseWriter, r *http.Request) {
+	h.Cover(w, r)
+}
+
 func main() {
 	st := store.New()
 
@@ -39,6 +43,7 @@ func main() {
 	http.HandleFunc("GET /", homePage)
 	http.HandleFunc("GET /manga/{id}", detailPage)
 	http.HandleFunc("POST /favorites/toggle", toggleFav)
+	http.HandleFunc("GET /covers/{id}/{file}", coverPage)
 
 	fs := http.FileServer(http.Dir("static"))
 	http.Handle("GET /static/", http.StripPrefix("/static/", fs))

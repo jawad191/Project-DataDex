@@ -96,7 +96,7 @@ func ToManga(raw api.MangaData) api.Manga {
 
 	var coverURL string
 	if coverFile != "" {
-		coverURL = fmt.Sprintf("https://uploads.mangadex.org/covers/%s/%s", raw.ID, coverFile)
+		coverURL = fmt.Sprintf("/covers/%s/%s", raw.ID, coverFile)
 	}
 
 	demographic := raw.Attributes.PublicationDemographic

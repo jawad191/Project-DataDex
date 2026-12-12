@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"errors"
 	"html/template"
+	"io"
 	"io/fs"
 	"log"
 	"net/http"
@@ -205,4 +206,22 @@ func (h *Handler) renderPage(w http.ResponseWriter, pageFile string, data map[st
 
 	w.Header().Set("Content-Type", "text/html; charset=utf-8")
 	_, _ = buf.WriteTo(w)
+}
+func (h *Handler) Cover(w http.ResponseWriter, r *http.Request) {
+	id := r.PathValue("id")
+	file := r.PathValue("file")
+	url := "https://uploads.mangadex.org/covers/" + id + "/" + file
+	resp, err := http.Get(url)
+	if err != nil {
+		http.Error(w, "Could not load cover", http.StatusBadGateway)
+		return
+	}
+	defer resp.Body.Close()
+
+	if resp.StatusCode != http.StatusOK {
+		http.NotFound(w, r)
+		return
+	}
+	w.Header().Set("Content-Type", resp.Header.Get("Content-Type"))
+	io.Copy(w, resp.Body)
 }
